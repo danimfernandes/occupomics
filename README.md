@@ -146,7 +146,7 @@ All outputs are written to `--outdir`:
 
 If you use **OCCUPOMICS** in your research, please cite:
 
-> Fernandes, D. M. (2026). *OCCUPOMICS: Reconstructing archaeological site occupation spans from ancient DNA admixture dating.* (Manuscript in preparation).
+> Fernandes, D. M. et al. (2026). *OCCUPOMICS: Reconstructing archaeological site occupation spans from ancient DNA admixture dating.* (Manuscript in preparation).
 
 Please also cite the underlying tools that OCCUPOMICS builds upon:
 - **DATES (v4010):** Chintalapati, M., Patterson, N., & Moorjani, P. (2022). The spatiotemporal patterns of major human admixture events during the European Holocene. *eLife*, 11, e77625; Narasimhan, V. M. et al. (2019). The formation of human populations in South and Central Asia. *Science*, 365(6457), eaat7487.
