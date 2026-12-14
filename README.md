@@ -26,7 +26,7 @@ By coupling single-individual admixture dating in **DATES (v4010)** with a minim
   - **Helper-Alone Null Check:** Pre-filters candidate helpers from the major ancestral source to `≥ 150,000` SNPs and runs DATES on each helper *alone* against `Source1 + Source2`. Any **self-passing helper** whose own background LD or substructure independently yields a passing decay curve (`Z ≥ 2.0`, `nrmsd ≤ 0.7`, `SE ≤ 15`) is automatically disqualified.
   - **Coverage-Aware 8-Target Pre-Screening:** Screens all eligible helpers against 8 target individuals drawn preferentially from above the coverage floor (reducing helper-selection runtime by up to ~95% compared to exhaustive site-wide screening). If the selected helper fails to outperform the unassisted (`No Helper`) baseline, the pipeline automatically retries on fresh target subsets (up to 2 retries) or falls back cleanly to unassisted modeling.
 - **Genetic-Only & Integrated Site SPDs:** Produces both strictly genetic SPDs (for direct benchmarking against radiocarbon ranges) and integrated site occupation spans (incorporating direct $^{14}\text{C}$ dates where available), alongside automated individual-level $^{14}\text{C}$ concordance checks.
-- **Parallelized & Resumable:** Multi-core execution via `parallel::mclapply`, safe checkpoint resumption (`--overwrite FALSE`), and deterministic seeding (`101180633`).
+- **Parallelized & Resumable:** Multi-core execution via `parallel::mclapply` and safe checkpoint resumption (`--overwrite FALSE`).
 
 ---
 
