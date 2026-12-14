@@ -42,9 +42,11 @@ install.packages(c(
   "data.table",
   "dplyr",
   "tidyr",
+  "stringr",
   "ggplot2",
+  "ggridges",
+  "scales",
   "patchwork",
-  "rcarbon",
   "optparse"
 ))
 ```
@@ -69,14 +71,14 @@ which dates
 ## Input Files
 
 1. **Genotype Dataset:** Standard `PACKEDANCESTRYMAP` (recommended for speed) or `EIGENSTRAT` triplet (`<prefix>.geno`, `<prefix>.snp`, `<prefix>.ind`) containing your target site individuals and the two reference source populations.
-2. **Sample Metadata Table (TSV):** Tab-delimited file listing target individuals and any available uncalibrated radiocarbon dates (`BP` and `SD`):
+2. **Sample Metadata Table (TSV):** Tab-delimited file listing target individuals and any available calibrated radiocarbon 95% intervals (`calBCE` / `calCE`, e.g., as formatted in the AADR):
 
-| Individual_ID | Site | C14_BP | C14_SD |
-| :--- | :--- | :---: | :---: |
-| `IND001` | `Example_Site_EN` | `6120` | `35` |
-| `IND002` | `Example_Site_EN` | `6085` | `30` |
-| `IND003` | `Example_Site_EN` | `NA` | `NA` |
-| `IND004` | `Example_Site_EN` | `NA` | `NA` |
+| Individual_ID | Site | DateInterval |
+| :--- | :--- | :--- |
+| `IND001` | `Example_Site_EN` | `5208-4996 calBCE` |
+| `IND002` | `Example_Site_EN` | `5195-4960 calBCE` |
+| `IND003` | `Example_Site_EN` | `NA` |
+| `IND004` | `Example_Site_EN` | `NA` |
 
 ---
 
@@ -125,7 +127,6 @@ Rscript run_occupomics.R \
 | `--helper_null_max_se` | `15` | SE buffer used in the helper-alone null check to disqualify self-passing helpers. |
 | `--n_screen_targets` | `8` | Number of target individuals sampled per replicate during fast helper pre-screening. |
 | `--gen_time` | `28` | Generation time in years used to convert DATES generation estimates to calendar years. |
-| `--cal_curve` | `intcal20` | Radiocarbon calibration curve passed to `rcarbon::calibrate()`. |
 | `--threads` | `4` | Number of CPU cores for parallel DATES execution. |
 | `--overwrite` | `FALSE` | Skip already-completed DATES runs for safe checkpoint resumption. |
 
@@ -148,9 +149,9 @@ If you use **OCCUPOMICS** in your research, please cite:
 
 > Fernandes, D. M. et al. (2026). *OCCUPOMICS: Reconstructing archaeological site occupation spans from ancient DNA admixture dating.* (Manuscript in preparation).
 
-Please also cite the underlying tools that OCCUPOMICS builds upon:
-- **DATES (v4010):** Chintalapati, M., Patterson, N., & Moorjani, P. (2022). The spatiotemporal patterns of major human admixture events during the European Holocene. *eLife*, 11, e77625; Narasimhan, V. M. et al. (2019). The formation of human populations in South and Central Asia. *Science*, 365(6457), eaat7487.
-- **rcarbon:** Crema, E. R., & Bevan, A. (2021). Inference from large sets of radiocarbon dates: software and methods. *Radiocarbon*, 63(1), 23–39.
+Please also cite **DATES (v4010)**, which OCCUPOMICS builds upon:
+- Chintalapati, M., Patterson, N., & Moorjani, P. (2022). The spatiotemporal patterns of major human admixture events during the European Holocene. *eLife*, 11, e77625.
+- Narasimhan, V. M. et al. (2019). The formation of human populations in South and Central Asia. *Science*, 365(6457), eaat7487.
 
 ---
 
@@ -162,6 +163,6 @@ This project has received funding from the European Union's Horizon Europe resea
 
 ## Contact & License
 
-For questions, bug reports, or feature requests, please open an [issue](https://github.com/danimfernandes/occupomics/issues) or visit the [OCCUPOMICS project website](https://sites.google.com/view/occupomics).
+For questions, bug reports, or feature requests, please open an [issue](https://github.com/danimfernandes/occupomics/issues) or contact me directly at daniel.fernandes[at]uc.pt.
 
 Released under the **MIT License** (see `LICENSE` for details).
