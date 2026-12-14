@@ -7,7 +7,7 @@
 
 **OCCUPOMICS** is an open-source R pipeline for estimating individual calendar dates and reconstructing archaeological site occupation spans from ancient DNA (aDNA) admixture linkage disequilibrium (LD) decay.
 
-By coupling single-individual admixture dating in **DATES (v4010)** with a minimal subset of direct radiocarbon ($^{14}\text{C}$) measurements (as few as **3–6 dates per site**), OCCUPOMICS projects absolute calendar dates for undated genomes, generates site-wide Summed Probability Distributions (SPDs), and flags discordant or potentially compromised radiocarbon determinations.
+By coupling single-individual admixture dating in **DATES (v4010)** with a minimal subset of direct radiocarbon ($^{14}\text{C}$) measurements (as few as **3–6 dates per site**), OCCUPOMICS projects absolute calendar dates for undated genomes, generates site-wide Summed Probability Distributions (SPDs), and flags discordant or potentially compromised radiocarbon dates.
 
 <!-- Optional: add your Fig. 1 workflow schematic here once exported to docs/
 ![OCCUPOMICS Workflow](docs/fig1_workflow.png)
